@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TCI Career Intelligence Report — Logistics Officer 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#0a0e1a;min-height:100vh;}
+body{font-family:'DM Sans',sans-serif;color:#e8e4d9;background:#0a0e1a;position:relative;overflow-x:hidden;}
+
+.bg-mesh{position:fixed;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 20% 10%,rgba(12,58,107,.35) 0%,transparent 60%),
+  radial-gradient(ellipse 60% 50% at 80% 80%,rgba(163,120,30,.12) 0%,transparent 55%),
+  radial-gradient(ellipse 40% 40% at 60% 40%,rgba(10,30,60,.4) 0%,transparent 60%);
+  pointer-events:none;z-index:0;}
+
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px 60px;}
+
+/* HERO */
+.hero{padding:56px 0 40px;border-bottom:1px solid rgba(200,170,80,.25);margin-bottom:48px;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(163,120,30,.12);border:1px solid rgba(163,120,30,.4);border-radius:2px;padding:5px 14px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2.5px;color:#c8a250;text-transform:uppercase;margin-bottom:28px;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#c8a250;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.1;color:#f0ece0;margin-bottom:16px;letter-spacing:-.5px;}
+.hero-title span{color:#c8a250;}
+.hero-sub{font-size:15px;color:#8b9ab5;font-weight:300;line-height:1.7;max-width:620px;}
+.hero-meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;}
+.meta-chip{display:flex;align-items:center;gap:8px;font-size:12px;color:#8b9ab5;font-family:'DM Mono',monospace;}
+.meta-chip strong{color:#c8a250;font-weight:500;}
+
+/* TABS */
+.nav-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:40px;border-bottom:1px solid rgba(139,154,181,.15);}
+.tab-btn{background:transparent;border:none;padding:10px 16px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:#8b9ab5;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;letter-spacing:.3px;}
+.tab-btn:hover{color:#e8e4d9;}
+.tab-btn.active{color:#c8a250;border-bottom-color:#c8a250;}
+
+/* SECTIONS */
+.section{display:none;animation:fadeIn .4s ease;}
+.section.visible{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* LABELS & TITLES */
+.sec-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:#c8a250;text-transform:uppercase;margin-bottom:10px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(22px,3.5vw,30px);font-weight:700;color:#f0ece0;margin-bottom:14px;line-height:1.2;}
+.sec-intro{font-size:15px;color:#8b9ab5;line-height:1.8;margin-bottom:36px;max-width:680px;font-weight:300;}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:36px;}
+.stat-card{background:rgba(255,255,255,.03);border:1px solid rgba(200,162,80,.15);border-radius:4px;padding:20px;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#c8a250,transparent);}
+.stat-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#c8a250;line-height:1;margin-bottom:6px;}
+.stat-label{font-size:11px;color:#8b9ab5;letter-spacing:.5px;}
+
+/* INFO BLOCK */
+.info-block{background:rgba(255,255,255,.025);border:1px solid rgba(139,154,181,.1);border-left:3px solid #c8a250;border-radius:0 4px 4px 0;padding:20px 24px;margin-bottom:16px;}
+.info-block h4{font-size:12px;font-weight:600;color:#c8a250;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.info-block p{font-size:14px;color:#b0bdd4;line-height:1.75;font-weight:300;}
+.info-block p strong{color:#e8e4d9;font-weight:600;}
+
+/* DIV GRID */
+.div-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:36px;}
+.div-card{background:rgba(255,255,255,.025);border:1px solid rgba(139,154,181,.1);border-radius:4px;padding:18px;transition:border-color .2s,background .2s;}
+.div-card:hover{border-color:rgba(200,162,80,.4);background:rgba(200,162,80,.04);}
+.div-icon{font-size:22px;margin-bottom:10px;}
+.div-name{font-size:13px;font-weight:600;color:#e8e4d9;margin-bottom:6px;}
+.div-desc{font-size:12px;color:#8b9ab5;line-height:1.6;font-weight:300;}
+
+/* MANTRA */
+.mantra-box{margin:36px 0;background:linear-gradient(135deg,rgba(200,162,80,.08),rgba(200,162,80,.03));border:1px solid rgba(200,162,80,.3);border-radius:4px;padding:30px 36px;text-align:center;position:relative;overflow:hidden;}
+.mantra-box::before{content:'❝';position:absolute;top:10px;left:20px;font-size:60px;color:rgba(200,162,80,.1);font-family:'Playfair Display',serif;line-height:1;}
+.mantra-text{font-family:'Playfair Display',serif;font-size:clamp(15px,2.5vw,19px);font-weight:600;color:#f0ece0;line-height:1.55;font-style:italic;position:relative;}
+.mantra-attr{margin-top:12px;font-size:11px;color:#c8a250;font-family:'DM Mono',monospace;letter-spacing:1px;}
+
+/* ALERT */
+.alert-box{background:rgba(200,162,80,.06);border:1px solid rgba(200,162,80,.25);border-radius:4px;padding:18px 22px;margin:24px 0;display:flex;gap:14px;align-items:flex-start;}
+.alert-icon{font-size:18px;flex-shrink:0;}
+.alert-text{font-size:13px;color:#b0bdd4;line-height:1.7;font-weight:300;}
+.alert-text strong{color:#c8a250;font-weight:600;}
+
+/* RESP GRID */
+.resp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:28px;}
+.resp-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.02);border:1px solid rgba(139,154,181,.08);border-radius:4px;padding:16px;}
+.resp-bullet{width:6px;height:6px;border-radius:50%;background:#c8a250;flex-shrink:0;margin-top:6px;}
+.resp-text{font-size:13px;color:#b0bdd4;line-height:1.65;font-weight:300;}
+.resp-text strong{color:#e8e4d9;font-weight:600;display:block;margin-bottom:3px;}
+
+/* TRAIT CARDS */
+.trait-list{display:flex;flex-direction:column;gap:14px;}
+.trait-card{background:rgba(255,255,255,.025);border:1px solid rgba(139,154,181,.1);border-radius:4px;padding:20px 24px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:flex-start;transition:all .2s;}
+.trait-card:hover{border-color:rgba(200,162,80,.3);background:rgba(200,162,80,.03);}
+.trait-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:rgba(200,162,80,.3);line-height:1;padding-top:3px;}
+.trait-name{font-size:14px;font-weight:600;color:#e8e4d9;margin-bottom:6px;}
+.trait-why{font-size:13px;color:#8b9ab5;line-height:1.7;font-weight:300;}
+.trait-action{margin-top:10px;font-size:12px;color:#c8a250;font-style:italic;font-weight:300;}
+
+/* SKILL CARDS */
+.skill-cat{margin-bottom:32px;}
+.skill-cat-title{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:#c8a250;text-transform:uppercase;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(200,162,80,.2);}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;}
+.skill-card{background:rgba(255,255,255,.025);border:1px solid rgba(139,154,181,.1);border-radius:4px;padding:18px 20px;transition:all .2s;}
+.skill-card:hover{border-color:rgba(200,162,80,.35);transform:translateY(-2px);}
+.skill-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;}
+.skill-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.skill-name{font-size:13px;font-weight:600;color:#e8e4d9;margin-bottom:4px;}
+.skill-level{display:inline-block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#c8a250;background:rgba(200,162,80,.1);border:1px solid rgba(200,162,80,.25);border-radius:2px;padding:2px 7px;font-family:'DM Mono',monospace;}
+.skill-desc{font-size:12.5px;color:#8b9ab5;line-height:1.65;font-weight:300;}
+
+/* PHASE / 90 DAY */
+.phase-block{margin-bottom:32px;position:relative;padding-left:30px;}
+.phase-block::before{content:'';position:absolute;left:8px;top:24px;bottom:0;width:1px;background:linear-gradient(to bottom,rgba(200,162,80,.4),transparent);}
+.phase-dot{position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:#0a0e1a;border:2px solid #c8a250;display:flex;align-items:center;justify-content:center;}
+.phase-dot-inner{width:6px;height:6px;border-radius:50%;background:#c8a250;}
+.phase-tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c8a250;margin-bottom:4px;}
+.phase-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#f0ece0;margin-bottom:14px;}
+.phase-items{display:flex;flex-direction:column;gap:10px;}
+.phase-item{background:rgba(255,255,255,.025);border:1px solid rgba(139,154,181,.1);border-radius:4px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;}
+.phase-item-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
+.phase-item-text{font-size:13px;color:#b0bdd4;line-height:1.65;font-weight:300;}
+.phase-item-text strong{color:#e8e4d9;font-weight:600;}
+
+/* CAREER LADDER */
+.career-ladder{display:flex;flex-direction:column;}
+.ladder-step{display:grid;grid-template-columns:90px 20px 1fr;gap:0 16px;align-items:stretch;min-height:70px;}
+.ladder-year{font-family:'DM Mono',monospace;font-size:11px;color:#8b9ab5;text-align:right;padding-top:5px;letter-spacing:.5px;}
+.ladder-line{display:flex;flex-direction:column;align-items:center;}
+.ladder-node{width:14px;height:14px;border-radius:50%;background:#c8a250;flex-shrink:0;margin-top:4px;}
+.ladder-node.start{background:#e8e4d9;box-shadow:0 0 0 3px rgba(232,228,217,.2);}
+.ladder-connector{width:2px;flex:1;background:linear-gradient(to bottom,rgba(200,162,80,.5),rgba(200,162,80,.1));margin:4px 0;}
+.ladder-content{padding:2px 0 20px;}
+.ladder-role{font-size:14px;font-weight:600;color:#e8e4d9;margin-bottom:4px;}
+.ladder-detail{font-size:12.5px;color:#8b9ab5;line-height:1.6;font-weight:300;}
+.ladder-hl{color:#c8a250;font-weight:500;}
+
+/* FOOTER */
+.report-footer{margin-top:60px;padding-top:24px;border-top:1px solid rgba(139,154,181,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-text{font-size:11px;color:rgba(139,154,181,.5);font-family:'DM Mono',monospace;}
+
+@media(max-width:600px){
+  .ladder-step{grid-template-columns:64px 16px 1fr;}
+  .ladder-year{font-size:10px;}
+  .tab-btn{padding:8px 10px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge"><div class="badge-dot"></div>Career Intelligence Report · June 2026</div>
+    <h1 class="hero-title">Your Son's Blueprint to<br><span>Excel at TCI</span></h1>
+    <p class="hero-sub">A complete strategic guide for a new Logistics Officer joining Transport Corporation of India — covering the company, the role, the skills that separate good from extraordinary, and a 90-day action plan for rapid distinction.</p>
+    <div class="hero-meta">
+      <div class="meta-chip">🏢 <strong>Company:</strong>&nbsp;Transport Corporation of India Ltd</div>
+      <div class="meta-chip">📍 <strong>Location:</strong>&nbsp;Gurugram, Haryana</div>
+      <div class="meta-chip">💼 <strong>Role:</strong>&nbsp;Logistics Officer</div>
+      <div class="meta-chip">🎓 <strong>Joining:</strong>&nbsp;1 June 2026</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('company',this)">About TCI</button>
+    <button class="tab-btn" onclick="showTab('role',this)">The Role</button>
+    <button class="tab-btn" onclick="showTab('traits',this)">Winning Traits</button>
+    <button class="tab-btn" onclick="showTab('skills',this)">Skills Arsenal</button>
+    <button class="tab-btn" onclick="showTab('plan',this)">90-Day Plan</button>
+    <button class="tab-btn" onclick="showTab('career',this)">Career Path</button>
+  </div>
+
+  <!-- ══════ ABOUT TCI ══════ -->
+  <div id="company" class="section visible">
+    <div class="sec-label">Section 01 — The Organisation</div>
+    <h2 class="sec-title">Know Your Company Before You Enter Its Doors</h2>
+    <p class="sec-intro">TCI isn't a trucking company. It's India's most sophisticated multimodal logistics organism — a 67-year-old institution that moves 2.5% of India's GDP by value every single year. Understanding its DNA is the first competitive advantage your son can build.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">1958</div><div class="stat-label">Founded — 67 years of legacy</div></div>
+      <div class="stat-card"><div class="stat-num">₹7,000Cr+</div><div class="stat-label">Group Revenue (FY2025)</div></div>
+      <div class="stat-card"><div class="stat-num">30,000+</div><div class="stat-label">Employees nationwide</div></div>
+      <div class="stat-card"><div class="stat-num">1,000+</div><div class="stat-label">Offices across India & SAARC</div></div>
+      <div class="stat-card"><div class="stat-num">16Mn sq.ft</div><div class="stat-label">Warehousing footprint</div></div>
+      <div class="stat-card"><div class="stat-num">6 Ships</div><div class="stat-label">Coastal fleet (3 more by 2026)</div></div>
+    </div>
+
+    <div class="info-block">
+      <h4>The Origin Story</h4>
+      <p>Founded in 1958 in Kolkata by Prabhu Dayal Agarwal as a single-truck operation, TCI grew through sheer institutional discipline into India's premier integrated logistics provider. The Agarwal family — D.P. Agarwal, Vineet Agarwal, Chander Agarwal — still leads with a long-term vision unusual in the industry, making TCI a stable, career-building institution rather than a transactional employer.</p>
+    </div>
+
+    <div class="info-block">
+      <h4>Why TCI Wins — Three Unfair Advantages</h4>
+      <p><strong>1. Network depth no startup can replicate:</strong> 1,000+ owned offices built over decades. No tech-aggregator can buy this overnight. <strong>2. Multimodal ownership:</strong> Road, rail, sea — TCI owns assets across all modes, making it "sticky" for MNC clients. <strong>3. Trust as a moat:</strong> In an industry plagued by the unorganized sector, TCI's corporate governance makes it the default partner for Japan, US, and EU-based manufacturers in India.</p>
+    </div>
+
+    <div class="info-block">
+      <h4>Where TCI Is Headed — Strategic Bets 2026–2030</h4>
+      <p>TCI is investing in <strong>Agentic AI</strong> for route optimization, <strong>EV and LNG fleets</strong> for green logistics, <strong>coastal shipping expansion</strong> (three new vessels), <strong>Quick-Commerce logistics</strong> as a new revenue driver, and <strong>international expansion</strong> in Bangladesh, Nepal, and the Middle East. A Logistics Officer joining today enters at the inflection point of TCI's most ambitious growth phase.</p>
+    </div>
+
+    <div class="sec-label" style="margin:32px 0 14px">TCI's Six Business Divisions</div>
+    <div class="div-grid">
+      <div class="div-card"><div class="div-icon">🚛</div><div class="div-name">TCI Freight</div><div class="div-desc">India's largest surface transport entity. FTL, LTL, ODC (Over Dimensional Cargo), project heavy haul, small packages.</div></div>
+      <div class="div-card"><div class="div-icon">🏭</div><div class="div-name">TCI Supply Chain Solutions</div><div class="div-desc">End-to-end 3PL/4PL: warehouse management, inbound/outbound logistics, distribution centres for Auto, Pharma, FMCG.</div></div>
+      <div class="div-card"><div class="div-icon">🚢</div><div class="div-name">TCI Seaways</div><div class="div-desc">Coastal shipping, container cargo, port logistics, bulk cargo. Six vessels, three more planned by 2026.</div></div>
+      <div class="div-card"><div class="div-icon">⚗️</div><div class="div-name">TCI XPS / Chemical</div><div class="div-desc">Secure, compliant transport for hazardous and non-hazardous chemical cargo with end-to-end traceability.</div></div>
+      <div class="div-card"><div class="div-icon">🌡️</div><div class="div-name">TCI Cold Chain</div><div class="div-desc">Temperature-controlled logistics for pharma, food, and dairy. Reefer storage and specialized fleet.</div></div>
+      <div class="div-card"><div class="div-icon">🌍</div><div class="div-name">TCI Global</div><div class="div-desc">Subsidiaries in Bangladesh, Nepal, Middle East. Cross-border freight, customs clearance, EXIM logistics.</div></div>
+    </div>
+
+    <div class="mantra-box">
+      <div class="mantra-text">"One of India's leading logistics providers that moves 2.5% of India's GDP by value every year."</div>
+      <div class="mantra-attr">— TCI Official Corporate Statement, 2025</div>
+    </div>
+
+    <div class="info-block">
+      <h4>Culture That Rewards Ambition</h4>
+      <p>TCI's stated policy: employees at entry level can aspire to become members of the Board through consistent performance. Job rotation is institutionalised. Senior performers are sponsored for Harvard Business School, IIM, and NUS training programmes. The company publishes 'Logistics Focus' and 'Enroute' magazines — showing an organization that invests in knowledge. Your son is not entering a job. He is entering a system designed to create business leaders.</p>
+    </div>
+  </div>
+
+  <!-- ══════ THE ROLE ══════ -->
+  <div id="role" class="section">
+    <div class="sec-label">Section 02 — The Role</div>
+    <h2 class="sec-title">Logistics Officer — What the Job Actually Demands</h2>
+    <p class="sec-intro">The title says 'Officer.' The job is closer to conductor of a complex, high-speed orchestra. Every truck, every consignment, every SLA, every vendor interaction is a moving part.</p>
+
+    <div class="alert-box">
+      <div class="alert-icon">⚡</div>
+      <div class="alert-text"><strong>Critical insight for freshers:</strong> TCI's formal training in Gurugram is not just an induction — it is a structured assessment. Trainers and senior managers observe initiative, attitude, and learning pace. How your son performs in training determines the quality of his first branch posting. Treat Day 1 as the most important day.</div>
+    </div>
+
+    <div class="sec-label" style="margin:28px 0 14px">Core Responsibilities</div>
+    <div class="resp-grid">
+      <div class="resp-item"><div class="resp-bullet"></div><div class="resp-text"><strong>Freight Coordination</strong>Plan, dispatch, and track FTL/LTL consignments across TCI's 1,000+ office network. Liaise with drivers, fleet managers, and clients.</div></div>
+      <div class="resp-item"><div class="resp-bullet"></div><div class="resp-text"><strong>Warehousing Operations</strong>Oversee inbound/outbound movement within distribution centres. Manage inventory accuracy, GRN, and stock records.</div></div>
+      <div class="resp-item"><div class="resp-bullet"></div><div class="resp-text"><strong>Vendor & Transporter Management</strong>Negotiate with secondary transporters. Evaluate vendor performance on cost, TAT (Turn Around Time), and safety compliance.</div></div>
+      <div class="resp-item"><div class="resp-bullet"></div><div class="resp-text"><strong>Documentation & Compliance</strong>Maintain e-way bills, LR (Lorry Receipts), POD (Proof of Delivery), EPOD. Ensure GST and statutory logistics compliance.</div></div>
+      <div class="resp-item"><div class="resp-bullet"></div><div class="resp-text"><strong>Client Interaction & SLA Monitoring</strong>Coordinate with client supply chain teams. Track SLA adherence, escalate delays proactively, prepare MIS reports.</div></div>
+      <div class="resp-item"><div class="resp-bullet"></div><div class="resp-text"><strong>Route Optimization</strong>Analyse delivery routes using TCI's TMS. Reduce cost-per-km without compromising delivery TAT.</div></div>
+      <div class="resp-item"><div class="resp-bullet"></div><div class="resp-text"><strong>Cross-functional Coordination</strong>Work with Sales, Finance, IT, and Operations teams. At TCI, early career officers rotate across divisions — embrace it.</div></div>
+      <div class="resp-item"><div class="resp-bullet"></div><div class="resp-text"><strong>Data & MIS Reporting</strong>Prepare daily/weekly logistics dashboards for management. Metrics: on-time delivery %, damage rate, vehicle utilization, freight cost.</div></div>
+    </div>
+
+    <div class="info-block">
+      <h4>The B.Tech Electrical Engineering Edge</h4>
+      <p>This is underestimated. Electrical engineering trains the brain to think in systems, flows, and optimization — exactly what logistics demands. Circuit analysis = supply chain flow analysis. Energy efficiency = freight cost optimization. Fault diagnosis = root cause analysis of delivery failures. Your son should consciously leverage this engineering mindset.</p>
+    </div>
+
+    <div class="info-block">
+      <h4>The Daily Reality — What a Good Day Looks Like</h4>
+      <p>Morning: Review overnight freight movements, POD status, pending deliveries. Identify delayed consignments and escalate proactively to clients before they call you. Mid-day: Coordinate with vehicle dispatching, handle real-time exceptions. End of day: Update MIS, prepare next-day dispatch schedule, review vendor performance data. A good day is not one without problems — it's one where every problem was solved before it became a crisis.</p>
+    </div>
+
+    <div class="info-block">
+      <h4>Industries Your Son Will Serve</h4>
+      <p>TCI's client portfolio spans <strong>Automobile</strong> (critical SLA timelines), <strong>Pharmaceuticals</strong> (cold chain, regulatory compliance), <strong>FMCG</strong> (high volume, fast turnaround), <strong>Engineering & Defence</strong> (heavy haul, security protocols), <strong>E-Commerce</strong> (last-mile precision), and <strong>Chemicals</strong> (safety and compliance paramount). Learning sector nuances will make him a specialist faster.</p>
+    </div>
+  </div>
+
+  <!-- ══════ TRAITS ══════ -->
+  <div id="traits" class="section">
+    <div class="sec-label">Section 03 — Character Architecture</div>
+    <h2 class="sec-title">The 8 Traits That Separate Leaders from Employees</h2>
+    <p class="sec-intro">Skills can be trained. Traits are character. The professionals who rise fastest at TCI share these eight qualities. These are not soft skills. They are operational superpowers.</p>
+
+    <div class="trait-list">
+      <div class="trait-card"><div class="trait-num">01</div><div><div class="trait-name">Ownership Mindset — Act Like a Business Owner</div><div class="trait-why">TCI's culture explicitly rewards people who take charge. At training, most freshers wait to be told what to do. The ones who get fast-tracked spot a problem and own the fix before anyone asks.</div><div class="trait-action">→ On Day 1, introduce yourself to 5 people. On Week 1, ask your supervisor: "What is the ONE metric you most need help improving?" Then make it your mission.</div></div></div>
+      <div class="trait-card"><div class="trait-num">02</div><div><div class="trait-name">Analytical Thinking with Numbers</div><div class="trait-why">Logistics is a data sport. Cost-per-km, vehicle utilization %, order fill rate, inventory turns — these numbers tell the real story. Your B.Tech gives you the analytical DNA; now apply it to supply chain data.</div><div class="trait-action">→ Build a personal Excel dashboard tracking your branch's top 5 KPIs. In your second month, present it to your supervisor unsolicited.</div></div></div>
+      <div class="trait-card"><div class="trait-num">03</div><div><div class="trait-name">Communication — Clear, Concise, Confident</div><div class="trait-why">You'll constantly coordinate between drivers, warehouse staff, clients, and managers. Ambiguity costs money in logistics. A message misunderstood = a truck at the wrong location = a missed SLA.</div><div class="trait-action">→ Practice the 3-sentence rule: State the situation, the action needed, and the deadline. Nothing more. Do it in Hindi, English — whatever the floor requires.</div></div></div>
+      <div class="trait-card"><div class="trait-num">04</div><div><div class="trait-name">Calm Under Operational Fire</div><div class="trait-why">A truck breaks down at midnight. A client's cargo is stuck at a toll. Customs hold on an EXIM shipment. These aren't hypotheticals — they're Tuesday at TCI. The officer who stays composed and problem-solves fastest earns trust.</div><div class="trait-action">→ When something goes wrong, write it down: What happened? What did I do? What was the outcome? This logbook becomes your instinct bank.</div></div></div>
+      <div class="trait-card"><div class="trait-num">05</div><div><div class="trait-name">Cross-Functional Curiosity</div><div class="trait-why">TCI's formal policy is job rotation. Those who genuinely learn every function — freight, warehouse, seaways, SCS — become irreplaceable managers. Those who stay siloed stay stuck.</div><div class="trait-action">→ Volunteer for cross-division tasks. If you're in freight, ask to shadow a warehousing operation for a day. Show hunger, not just competence.</div></div></div>
+      <div class="trait-card"><div class="trait-num">06</div><div><div class="trait-name">Tech-First Attitude</div><div class="trait-why">TCI is actively deploying Agentic AI, TMS platforms, and IoT-based fleet tracking. A fresher who embraces tech adoption — and better yet, proposes improvements — stands head and shoulders above peers.</div><div class="trait-action">→ Understand TCI's TMS end-to-end within the first 30 days. Identify one manual process you can suggest automating. Document it and present it formally.</div></div></div>
+      <div class="trait-card"><div class="trait-num">07</div><div><div class="trait-name">Integrity Without Exception</div><div class="trait-why">In logistics, cash, cargo, and contracts flow at enormous speed. TCI's institutional reputation — built over 67 years — rests on trust. One ethical lapse can end a career at TCI permanently.</div><div class="trait-action">→ Simple code: If you wouldn't want your manager to see what you're doing, don't do it. Transparency is not weakness — it's your career insurance.</div></div></div>
+      <div class="trait-card"><div class="trait-num">08</div><div><div class="trait-name">Relentless Learner</div><div class="trait-why">TCI sends high performers to Harvard Business School, IIM, and NUS for advanced training. But that opportunity only comes to people who visibly learn and grow at every level. The training programme in Gurugram is an audition, not an orientation.</div><div class="trait-action">→ Read one supply chain article daily. Understand what PM Gati Shakti and National Logistics Policy mean for TCI's business. Speaking the industry's language signals you're career-serious.</div></div></div>
+    </div>
+
+    <div class="mantra-box" style="margin-top:36px">
+      <div class="mantra-text">"In logistics, average performers manage shipments. Extraordinary ones manage outcomes. Always ask: what is the result this client actually needs — and how do I deliver that, not just the task?"</div>
+      <div class="mantra-attr">— Strategic Mindset for TCI Logistics Officers</div>
+    </div>
+  </div>
+
+  <!-- ══════ SKILLS ══════ -->
+  <div id="skills" class="section">
+    <div class="sec-label">Section 04 — Skills Arsenal</div>
+    <h2 class="sec-title">What to Build, What to Master, What to Anticipate</h2>
+    <p class="sec-intro">Three tiers of skills. The first two create performance today. The third tier creates leadership relevance in TCI's tech-forward future.</p>
+
+    <div class="skill-cat">
+      <div class="skill-cat-title">Tier 1 — Technical Operations Skills (Master Immediately)</div>
+      <div class="skill-grid">
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">📊</div><div><div class="skill-name">Excel & Data Analysis</div><span class="skill-level">MASTER THIS</span></div></div><div class="skill-desc">Logistics runs on spreadsheets — VLOOKUP, pivot tables, dashboards. Make Excel your native language from Day 1.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">🚦</div><div><div class="skill-name">TMS & ERP Systems</div><span class="skill-level">LEARN FAST</span></div></div><div class="skill-desc">TCI uses proprietary Transport Management Systems. Learn every module, not just your own. Map system flows.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">📋</div><div><div class="skill-name">Freight Documentation</div><span class="skill-level">CORE SKILL</span></div></div><div class="skill-desc">LR, POD, E-way bill, EPOD, GRN, invoicing, GST e-invoicing. Errors here = financial losses and compliance risk.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">📦</div><div><div class="skill-name">Warehouse Management</div><span class="skill-level">CORE SKILL</span></div></div><div class="skill-desc">WMS basics, cycle counting, FIFO/FEFO, layout optimization, put-away and picking logic.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">🔢</div><div><div class="skill-name">Supply Chain KPIs</div><span class="skill-level">DIFFERENTIATE</span></div></div><div class="skill-desc">OTIF, order fill rate, freight cost/unit, inventory turnover, vehicle utilization %. Know them cold.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">🗺️</div><div><div class="skill-name">Route Planning & GPS Tools</div><span class="skill-level">APPLY NOW</span></div></div><div class="skill-desc">Basic route optimization logic, map reading, toll and weight restriction awareness for national highways.</div></div>
+      </div>
+    </div>
+
+    <div class="skill-cat">
+      <div class="skill-cat-title">Tier 2 — Professional Effectiveness Skills (Build in Months 1–6)</div>
+      <div class="skill-grid">
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">🤝</div><div><div class="skill-name">Stakeholder Management</div><span class="skill-level">CRITICAL</span></div></div><div class="skill-desc">Managing drivers, vendors, clients, and cross-functional teams requires trust-building, not authority.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">📝</div><div><div class="skill-name">Report Writing & MIS</div><span class="skill-level">CORE SKILL</span></div></div><div class="skill-desc">MIS reports are how your performance gets seen upward. Make them clear, accurate, and insight-driven.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">⚡</div><div><div class="skill-name">Problem-Solving Under TAT</div><span class="skill-level">DIFFERENTIATOR</span></div></div><div class="skill-desc">Time-sensitive decision-making. Build a personal escalation matrix — know who to call for what, at any hour.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">🌐</div><div><div class="skill-name">Supply Chain Domain Knowledge</div><span class="skill-level">BUILD FAST</span></div></div><div class="skill-desc">Understand automotive, FMCG, pharma supply chains — TCI's primary sectors. Know your client's world better than they expect.</div></div>
+      </div>
+    </div>
+
+    <div class="skill-cat">
+      <div class="skill-cat-title">Tier 3 — Future-Readiness Skills (Start Year 2 Onwards)</div>
+      <div class="skill-grid">
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">🤖</div><div><div class="skill-name">AI & Analytics Literacy</div><span class="skill-level">FUTURE-PROOF</span></div></div><div class="skill-desc">TCI is deploying Agentic AI for route optimization. A fresher who understands AI-driven insights will be invaluable in 2 years.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">♻️</div><div><div class="skill-name">Green Logistics Understanding</div><span class="skill-level">EMERGING</span></div></div><div class="skill-desc">TCI's EV fleet, LNG trucks, and TEMT decarbonization tool are strategic priorities. MNC clients are mandating ESG compliance.</div></div>
+        <div class="skill-card"><div class="skill-header"><div class="skill-icon">🌏</div><div><div class="skill-name">EXIM & Global Logistics Basics</div><span class="skill-level">GROWTH PATH</span></div></div><div class="skill-desc">As TCI expands in Bangladesh, Nepal, Middle East — cross-border knowledge opens international rotation opportunities.</div></div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <div class="alert-icon">🎯</div>
+      <div class="alert-text"><strong>Certifications worth pursuing:</strong> APICS CSCP (Certified Supply Chain Professional), CILT membership, Six Sigma Yellow/Green Belt, and Google Data Analytics certificate for MIS enhancement. TCI may sponsor these for high performers.</div>
+    </div>
+  </div>
+
+  <!-- ══════ 90-DAY PLAN ══════ -->
+  <div id="plan" class="section">
+    <div class="sec-label">Section 05 — Execution Blueprint</div>
+    <h2 class="sec-title">The 90-Day Plan to Become Undeniably Visible</h2>
+    <p class="sec-intro">The first 90 days at any organization is the most important period of a career. Impressions formed now persist for years. This is not a passive orientation period — it is the highest-leverage time your son will ever have at TCI.</p>
+
+    <div class="phase-block">
+      <div class="phase-dot"><div class="phase-dot-inner"></div></div>
+      <div class="phase-tag">Days 1–30</div>
+      <div class="phase-title">Observe, Learn, Map</div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="phase-item-icon">👂</div><div class="phase-item-text"><strong>Listen more than you speak.</strong> Absorb the operational culture. Understand who the informal leaders are on the floor, not just the org chart.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">🗺️</div><div class="phase-item-text"><strong>Map the full operations flow</strong> of your assigned branch: how a consignment enters, moves, is documented, and exits the system.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">💻</div><div class="phase-item-text"><strong>Master the TMS system</strong> in your first two weeks. Ask IT staff to walk you through every module, even ones outside your immediate role.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">📚</div><div class="phase-item-text"><strong>Read TCI's published material</strong> — 'Logistics Focus' magazine, their annual report, and blog. Know their strategic priorities before your first monthly review.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">🤝</div><div class="phase-item-text"><strong>Build relationships intentionally.</strong> Know every team member by name. Understand their challenges. This will matter when you need cooperation under pressure.</div></div>
+      </div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-dot"><div class="phase-dot-inner"></div></div>
+      <div class="phase-tag">Days 31–60</div>
+      <div class="phase-title">Execute, Contribute, Improve</div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="phase-item-icon">📊</div><div class="phase-item-text"><strong>Build your personal KPI dashboard</strong> in Excel tracking your branch's performance. Present it to your supervisor — without being asked.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">⚙️</div><div class="phase-item-text"><strong>Identify one process inefficiency</strong> and document it with data: what it costs, what a fix could look like, and what benefit it delivers.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">🔄</div><div class="phase-item-text"><strong>Volunteer for cross-functional exposure.</strong> Request to shadow the warehouse operation, accompany a route survey, or attend a client call.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">📝</div><div class="phase-item-text"><strong>Improve your MIS reports.</strong> Add one insight-driven observation to every report — not just data, but what the data means and what action it suggests.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">📖</div><div class="phase-item-text"><strong>Start a Supply Chain reading habit.</strong> Spend 20 minutes daily on logistics news: PM Gati Shakti updates, industry shifts, competitor moves.</div></div>
+      </div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-dot"><div class="phase-dot-inner"></div></div>
+      <div class="phase-tag">Days 61–90</div>
+      <div class="phase-title">Lead, Propose, Distinguish</div>
+      <div class="phase-items">
+        <div class="phase-item"><div class="phase-item-icon">🚀</div><div class="phase-item-text"><strong>Present your process improvement proposal</strong> formally to your manager. Back it with data. Show ROI. This is how you become visible.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">🎯</div><div class="phase-item-text"><strong>Volunteer to lead a small project</strong> — even a warehouse audit, a vendor evaluation, or a route re-mapping exercise. Ownership at this stage is rare and remembered.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">🏆</div><div class="phase-item-text"><strong>Request your 90-day performance feedback proactively.</strong> Ask: "What should I do differently in the next 90 days to grow faster?" This signals self-awareness and ambition.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">🌐</div><div class="phase-item-text"><strong>Speak the language of the business.</strong> In meetings, reference TCI's strategic priorities — green logistics, AI adoption, Q-Commerce growth. Connect your work to the big picture.</div></div>
+        <div class="phase-item"><div class="phase-item-icon">📌</div><div class="phase-item-text"><strong>Identify your preferred division path</strong> — Supply Chain Solutions, Freight, Seaways — and communicate your interest to your reporting manager. TCI rewards those who know where they want to go.</div></div>
+      </div>
+    </div>
+
+    <div class="mantra-box">
+      <div class="mantra-text">"Don't try to be the most experienced person in the room. Be the most prepared, most curious, and most dependable. At your level, those three things are indistinguishable from genius."</div>
+      <div class="mantra-attr">— Advice for TCI Freshers, 2026</div>
+    </div>
+
+    <div class="info-block">
+      <h4>The ONE Question to Ask in Every Situation</h4>
+      <p>"What outcome does this person / team / client actually need, and what is the fastest responsible way I can deliver it?" Not "what am I supposed to do?" — but "what needs to happen?" This single shift in thinking is the difference between a logistics employee and a logistics leader.</p>
+    </div>
+  </div>
+
+  <!-- ══════ CAREER PATH ══════ -->
+  <div id="career" class="section">
+    <div class="sec-label">Section 06 — Long-Term Vision</div>
+    <h2 class="sec-title">The Career Arc TCI Makes Possible</h2>
+    <p class="sec-intro">TCI formally states that an entry-level officer can aspire to Board membership through consistent performance. This is not a PR line — the company has a documented culture of internal promotion. Here is the realistic trajectory for a high-performer.</p>
+
+    <div class="career-ladder">
+      <div class="ladder-step">
+        <div class="ladder-year">2026 →</div>
+        <div class="ladder-line"><div class="ladder-node start"></div><div class="ladder-connector"></div></div>
+        <div class="ladder-content"><div class="ladder-role">Logistics Officer (Fresher)</div><div class="ladder-detail">Training Gurugram → Branch posting. Master operations, documentation, and client coordination. <span class="ladder-hl">Your entry point. Make it count.</span></div></div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-year">Year 2–3</div>
+        <div class="ladder-line"><div class="ladder-node"></div><div class="ladder-connector"></div></div>
+        <div class="ladder-content"><div class="ladder-role">Senior Logistics Officer / Asst. Manager</div><div class="ladder-detail">Lead a process or small team. Cross-functional rotation likely. MIS ownership. <span class="ladder-hl">Performance and initiative drive this jump.</span></div></div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-year">Year 4–5</div>
+        <div class="ladder-line"><div class="ladder-node"></div><div class="ladder-connector"></div></div>
+        <div class="ladder-content"><div class="ladder-role">Branch Manager / Operations Manager</div><div class="ladder-detail">P&L awareness for a branch. Vendor negotiations. Client SLA ownership. <span class="ladder-hl">IIM / NUS sponsorship possible at this stage.</span></div></div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-year">Year 6–8</div>
+        <div class="ladder-line"><div class="ladder-node"></div><div class="ladder-connector"></div></div>
+        <div class="ladder-content"><div class="ladder-role">Regional Manager / Key Account Manager</div><div class="ladder-detail">Multi-branch oversight. Strategic client management. Green logistics and tech projects. <span class="ladder-hl">Board visibility begins here.</span></div></div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-year">Year 10+</div>
+        <div class="ladder-line"><div class="ladder-node"></div></div>
+        <div class="ladder-content"><div class="ladder-role">Vice President / Business Head</div><div class="ladder-detail">Division or regional leadership. Global assignments possible (Bangladesh, Middle East). <span class="ladder-hl">TCI offers career-for-life. The ceiling is yours to set.</span></div></div>
+      </div>
+    </div>
+
+    <div class="info-block" style="margin-top:32px">
+      <h4>The International Opportunity</h4>
+      <p>TCI has subsidiaries in Bangladesh, Nepal, and the Middle East — and has announced a strategic collaboration with Flying Whales (France) for integrated air logistics in India. Logistics officers with strong operational track records and cross-functional exposure will be the pipeline for international postings. Your son's B.Tech background gives him technical credibility in cross-border infrastructure and energy logistics contexts.</p>
+    </div>
+
+    <div class="info-block">
+      <h4>What TCI Rewards — The Promotion Code</h4>
+      <p>Based on TCI's documented culture: <strong>Performance consistency</strong> (not one great quarter, but sustained results), <strong>cross-functional versatility</strong> (those who learn multiple divisions advance faster), <strong>client relationship ownership</strong> (key accounts follow officers they trust), and <strong>initiative visibility</strong> (proposals, improvements, presentations). The fastest risers at TCI are not the most experienced — they are the most intentional.</p>
+    </div>
+
+    <div class="mantra-box">
+      <div class="mantra-text">"Beta, you have not just taken a job. You have entered one of India's finest institutions of commerce, discipline, and nation-building. Every consignment TCI moves feeds a family, enables a factory, and keeps India running. Carry that weight — and carry it with pride."</div>
+      <div class="mantra-attr">— From your father, with love and ambition</div>
+    </div>
+
+    <div class="alert-box">
+      <div class="alert-icon">🌟</div>
+      <div class="alert-text"><strong>Final message to your son:</strong> The train from Nagpur to Delhi carries you toward an organization that has shaped India's commerce for 67 years. You arrive not as a fresher who needs to prove he belongs — but as an engineer, trained to think in systems, solve under pressure, and build things that last. Walk in with gratitude, curiosity, and the quiet confidence of someone who has prepared. The rest will follow. <strong>TCI doesn't just build careers. It builds leaders. Become one.</strong></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="report-footer">
+    <div class="footer-text">PREPARED FOR ANAND KATHALEWAR · NAGPUR · MAY 2026</div>
+    <div class="footer-text">TRANSPORT CORPORATION OF INDIA · NSE: TCI</div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
